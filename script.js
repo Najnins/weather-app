@@ -41,8 +41,10 @@ function getWeatherCondition(code) {
     const loadingMessage = document.getElementById("loadingMessage");
 
     const searchBtn = document.getElementById("searchBtn");
-
+    const weatherResult = document.getElementById("weatherResult");
     errorMessage.textContent = "";
+
+    weatherResult.style.display = "none";
 
     if (city === "") {
         errorMessage.textContent = "Please enter a city name";
@@ -119,6 +121,7 @@ function getWeatherCondition(code) {
 
         document.getElementById("windSpeed").textContent =
             "Wind Speed: " + weatherData.current.wind_speed_10m + " km/h";
+            weatherResult.style.display = "block";
 
     } catch (error) {
 
